@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "בודק עדכונים...",
     "updateAvailableShort": "יש עדכון זמין",
+    "updateInstallFailed": "העדכון נכשל.",
+    "updateRelaunchFailed": "העדכון הותקן. צאו מ-Handy ופתחו אותו מחדש.",
     "upToDate": "מעודכן",
     "updateCheckingDisabled": "בדיקת העדכונים כבויה",
     "downloading": "מוריד... {{progress}}%",

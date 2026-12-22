@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "检查更新中...",
     "updateAvailableShort": "有可用更新",
+    "updateInstallFailed": "更新失败。",
+    "updateRelaunchFailed": "更新已安装。请退出并重新打开 Handy。",
     "upToDate": "已是最新版本",
     "updateCheckingDisabled": "更新检查已禁用",
     "downloading": "下载中... {{progress}}%",

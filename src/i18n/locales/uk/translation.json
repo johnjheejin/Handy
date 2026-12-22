@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Перевірка оновлень...",
     "updateAvailableShort": "Доступне оновлення",
+    "updateInstallFailed": "Не вдалося оновити застосунок.",
+    "updateRelaunchFailed": "Оновлення встановлено. Закрийте Handy й відкрийте його знову.",
     "upToDate": "Актуальна версія",
     "updateCheckingDisabled": "Перевірка оновлень вимкнена",
     "downloading": "Завантаження... {{progress}}%",

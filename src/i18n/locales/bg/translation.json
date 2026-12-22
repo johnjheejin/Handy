@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Проверка за актуализации...",
     "updateAvailableShort": "Налична актуализация",
+    "updateInstallFailed": "Актуализацията не бе успешна.",
+    "updateRelaunchFailed": "Актуализацията е инсталирана. Затворете и отворете Handy отново.",
     "upToDate": "Актуална версия",
     "updateCheckingDisabled": "Проверката за актуализации е изключена",
     "downloading": "Изтегля се... {{progress}}%",

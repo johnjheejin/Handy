@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "S'està comprovant si hi ha actualitzacions...",
     "updateAvailableShort": "Hi ha una actualització disponible",
+    "updateInstallFailed": "No s’ha pogut actualitzar.",
+    "updateRelaunchFailed": "S’ha instal·lat l’actualització. Tanca Handy i torna’l a obrir.",
     "upToDate": "Actualitzat",
     "updateCheckingDisabled": "Comprovació d'actualitzacions desactivada",
     "downloading": "S'està baixant... {{progress}}%",

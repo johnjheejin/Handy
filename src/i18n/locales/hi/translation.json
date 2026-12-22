@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "अपडेट जांचे जा रहे हैं...",
     "updateAvailableShort": "अपडेट उपलब्ध है",
+    "updateInstallFailed": "अपडेट विफल रहा।",
+    "updateRelaunchFailed": "अपडेट इंस्टॉल हो गया है। Handy बंद करके फिर से खोलें।",
     "upToDate": "अप-टू-डेट",
     "updateCheckingDisabled": "अपडेट जांच बंद है",
     "downloading": "डाउनलोड हो रहा है... {{progress}}%",

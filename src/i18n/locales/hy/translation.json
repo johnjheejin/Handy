@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Ստուգվում են թարմացումները…",
     "updateAvailableShort": "Հասանելի է թարմացում",
+    "updateInstallFailed": "Թարմացումը ձախողվեց։",
+    "updateRelaunchFailed": "Թարմացումը տեղադրվել է։ Փակեք Handy-ն և նորից բացեք այն։",
     "upToDate": "Թարմացված է",
     "updateCheckingDisabled": "Թարմացումների ստուգումն անջատված է",
     "downloading": "Ներբեռնվում է… {{progress}}%",

@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Проверяем наличие обновлений...",
     "updateAvailableShort": "Доступно обновление",
+    "updateInstallFailed": "Не удалось установить обновление.",
+    "updateRelaunchFailed": "Обновление установлено. Закройте и снова откройте Handy.",
     "upToDate": "Не требует обновлений",
     "updateCheckingDisabled": "Проверка обновлений отключена",
     "downloading": "Загрузка... {{progress}} %",

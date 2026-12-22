@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Controleren op updates...",
     "updateAvailableShort": "Update beschikbaar",
+    "updateInstallFailed": "De update is mislukt.",
+    "updateRelaunchFailed": "De update is geïnstalleerd. Sluit Handy af en open het opnieuw.",
     "upToDate": "Up-to-date",
     "updateCheckingDisabled": "Updatecontrole uitgeschakeld",
     "downloading": "Downloaden... {{progress}}%",

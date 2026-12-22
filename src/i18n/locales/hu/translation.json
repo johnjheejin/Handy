@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Frissítések keresése...",
     "updateAvailableShort": "Frissítés elérhető",
+    "updateInstallFailed": "A frissítés nem sikerült.",
+    "updateRelaunchFailed": "A frissítés telepítve van. Zárd be és nyisd meg újra a Handy alkalmazást.",
     "upToDate": "Naprakész",
     "updateCheckingDisabled": "A frissítések keresése ki van kapcsolva",
     "downloading": "Letöltés... {{progress}}%",

@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Güncellemeler kontrol ediliyor...",
     "updateAvailableShort": "Güncelleme mevcut",
+    "updateInstallFailed": "Güncelleme başarısız oldu.",
+    "updateRelaunchFailed": "Güncelleme yüklendi. Handy’yi kapatıp yeniden açın.",
     "upToDate": "Güncel",
     "updateCheckingDisabled": "Güncelleme Kontrolü Devre Dışı",
     "downloading": "İndiriliyor... %{{progress}}",

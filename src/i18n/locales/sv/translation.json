@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Söker efter uppdateringar...",
     "updateAvailableShort": "Uppdatering tillgänglig",
+    "updateInstallFailed": "Uppdateringen misslyckades.",
+    "updateRelaunchFailed": "Uppdateringen är installerad. Avsluta Handy och öppna det igen.",
     "upToDate": "Uppdaterad",
     "updateCheckingDisabled": "Uppdateringskontroll inaktiverad",
     "downloading": "Laddar ner... {{progress}}%",

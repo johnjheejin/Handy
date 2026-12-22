@@ -23,6 +23,9 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   const [isChecking, setIsChecking] = useState(false);
   const [updateAvailable, setUpdateAvailable] = useState(false);
   const [isInstalling, setIsInstalling] = useState(false);
+  const [updateFailure, setUpdateFailure] = useState<
+    "install" | "relaunch" | null
+  >(null);
   const [downloadProgress, setDownloadProgress] = useState(0);
   const [showUpToDate, setShowUpToDate] = useState(false);
   const [showPortableUpdateDialog, setShowPortableUpdateDialog] =
@@ -41,6 +44,13 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   // updater state.
   const updateChecksEnabled =
     (settings?.update_checks_enabled ?? false) && updateChecksLocked === false;
+  const installFailed = updateChecksEnabled && updateFailure === "install";
+  const relaunchFailed = updateChecksEnabled && updateFailure === "relaunch";
+  const failureMessage = installFailed
+    ? t("footer.updateInstallFailed")
+    : relaunchFailed
+      ? t("footer.updateRelaunchFailed")
+      : "";
 
   const upToDateTimeoutRef = useRef<ReturnType<typeof setTimeout>>();
   const isManualCheckRef = useRef(false);
@@ -77,6 +87,16 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   }, [settingsLoaded, updateChecksEnabled]);
 
   // Update checking functions
+  const announceUpToDate = () => {
+    setShowUpToDate(true);
+    if (upToDateTimeoutRef.current) {
+      clearTimeout(upToDateTimeoutRef.current);
+    }
+    upToDateTimeoutRef.current = setTimeout(() => {
+      setShowUpToDate(false);
+    }, 3000);
+  };
+
   const checkForUpdates = async () => {
     if (!updateChecksEnabled || isChecking) return;
 
@@ -94,15 +114,10 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
         );
       } else {
         setUpdateAvailable(false);
+        setUpdateFailure((failure) => (failure === "install" ? null : failure));
 
         if (isManualCheckRef.current) {
-          setShowUpToDate(true);
-          if (upToDateTimeoutRef.current) {
-            clearTimeout(upToDateTimeoutRef.current);
-          }
-          upToDateTimeoutRef.current = setTimeout(() => {
-            setShowUpToDate(false);
-          }, 3000);
+          announceUpToDate();
         }
       }
     } catch (error) {
@@ -120,23 +135,26 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
   };
 
   const installUpdate = async () => {
-    if (!updateChecksEnabled) return;
+    if (!updateChecksEnabled || isInstalling || relaunchFailed) return;
 
-    const portable = await commands.isPortable();
-    if (portable) {
-      setShowPortableUpdateDialog(true);
-      return;
-    }
-
+    let installed = false;
     try {
       setIsInstalling(true);
+      setUpdateFailure(null);
       setDownloadProgress(0);
       downloadedBytesRef.current = 0;
       contentLengthRef.current = 0;
+
+      if (await commands.isPortable()) {
+        setShowPortableUpdateDialog(true);
+        return;
+      }
+
       const update = await check();
 
       if (!update) {
-        console.log("No update available during install attempt");
+        setUpdateAvailable(false);
+        announceUpToDate();
         return;
       }
 
@@ -159,9 +177,17 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
             break;
         }
       });
+      installed = true;
+      setUpdateAvailable(false);
       await relaunch();
     } catch (error) {
-      console.error("Failed to install update:", error);
+      setUpdateFailure(installed ? "relaunch" : "install");
+      console.error(
+        installed
+          ? "Failed to relaunch after update:"
+          : "Failed to install update:",
+        error,
+      );
     } finally {
       setIsInstalling(false);
       setDownloadProgress(0);
@@ -185,6 +211,7 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
           : t("footer.preparing");
     }
     if (isChecking) return t("footer.checkingUpdates");
+    if (installFailed) return t("onboarding.migration.retry");
     if (showUpToDate) return t("footer.upToDate");
     if (updateAvailable) return t("footer.updateAvailableShort");
     return t("footer.checkForUpdates");
@@ -192,7 +219,8 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
 
   const getUpdateStatusAction = () => {
     if (!updateChecksEnabled) return undefined;
-    if (updateAvailable && !isInstalling) return installUpdate;
+    if ((updateAvailable || installFailed) && !isInstalling)
+      return installUpdate;
     if (!isChecking && !isInstalling && !updateAvailable)
       return handleManualUpdateCheck;
     return undefined;
@@ -200,7 +228,9 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
 
   const isUpdateDisabled = !updateChecksEnabled || isChecking || isInstalling;
   const isUpdateClickable =
-    !isUpdateDisabled && (updateAvailable || (!isChecking && !showUpToDate));
+    !isUpdateDisabled &&
+    !relaunchFailed &&
+    (installFailed || updateAvailable || !showUpToDate);
 
   // When no installer could be resolved for this target the button falls back to
   // the releases index, so the dialog has to say "browse" rather than "download".
@@ -241,23 +271,41 @@ const UpdateChecker: React.FC<UpdateCheckerProps> = ({ className = "" }) => {
           </div>
         </div>
       )}
-      <div className={`flex items-center gap-3 ${className}`}>
+      <div
+        className={`flex items-center ${failureMessage ? "flex-wrap gap-x-3 gap-y-1" : "gap-3"} ${className}`}
+      >
+        <span
+          role="status"
+          className={failureMessage ? "basis-full" : "sr-only"}
+        >
+          {failureMessage}
+        </span>
         {isUpdateClickable ? (
           <button
             onClick={getUpdateStatusAction()}
             disabled={isUpdateDisabled}
             className={`transition-colors disabled:opacity-50 tabular-nums ${
-              updateAvailable
+              updateAvailable || installFailed
                 ? "text-logo-primary hover:text-logo-primary font-medium"
                 : "text-ink-2 hover:text-text"
             }`}
           >
             {getUpdateStatusText()}
           </button>
-        ) : (
+        ) : !failureMessage ? (
           <span className="text-ink-2 tabular-nums">
             {getUpdateStatusText()}
           </span>
+        ) : null}
+
+        {installFailed && (
+          <button
+            type="button"
+            className="text-ink-2 hover:text-text underline"
+            onClick={() => openUrl(PORTABLE_RELEASES_URL)}
+          >
+            {t("footer.portableUpdateBrowseButton")}
+          </button>
         )}
 
         {isInstalling && downloadProgress > 0 && downloadProgress < 100 && (

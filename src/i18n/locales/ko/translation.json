@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "업데이트 확인 중...",
     "updateAvailableShort": "업데이트 사용 가능",
+    "updateInstallFailed": "업데이트에 실패했습니다.",
+    "updateRelaunchFailed": "업데이트가 설치되었습니다. Handy를 종료한 후 다시 열어 주세요.",
     "upToDate": "최신 상태",
     "updateCheckingDisabled": "업데이트 확인 비활성화됨",
     "downloading": "다운로드 중... {{progress}}%",

@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Memeriksa pembaruan...",
     "updateAvailableShort": "Pembaruan tersedia",
+    "updateInstallFailed": "Pembaruan gagal.",
+    "updateRelaunchFailed": "Pembaruan terpasang. Tutup dan buka kembali Handy.",
     "upToDate": "Sudah versi terbaru",
     "updateCheckingDisabled": "Pemeriksaan Pembaruan Dinonaktifkan",
     "downloading": "Mengunduh... {{progress}}%",

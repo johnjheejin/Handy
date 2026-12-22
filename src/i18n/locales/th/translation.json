@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "กำลังตรวจสอบอัปเดต...",
     "updateAvailableShort": "มีอัปเดตใหม่",
+    "updateInstallFailed": "อัปเดตไม่สำเร็จ",
+    "updateRelaunchFailed": "ติดตั้งอัปเดตแล้ว โปรดปิด Handy แล้วเปิดใหม่",
     "upToDate": "เป็นเวอร์ชันล่าสุดแล้ว",
     "updateCheckingDisabled": "การตรวจสอบอัปเดตถูกปิดอยู่",
     "downloading": "กำลังดาวน์โหลด... {{progress}}%",

@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "جاري التحقق من وجود تحديثات...",
     "updateAvailableShort": "تحديث متاح",
+    "updateInstallFailed": "تعذّر التحديث.",
+    "updateRelaunchFailed": "تم تثبيت التحديث. أغلق Handy وافتحه مجددًا.",
     "upToDate": "محدث",
     "updateCheckingDisabled": "تم تعطيل التحقق من التحديث",
     "downloading": "جاري التنزيل {{progress}}%...",

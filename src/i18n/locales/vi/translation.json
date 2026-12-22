@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Đang kiểm tra cập nhật...",
     "updateAvailableShort": "Có bản cập nhật",
+    "updateInstallFailed": "Cập nhật thất bại.",
+    "updateRelaunchFailed": "Đã cài đặt bản cập nhật. Hãy thoát rồi mở lại Handy.",
     "upToDate": "Đã cập nhật",
     "updateCheckingDisabled": "Đã tắt kiểm tra cập nhật",
     "downloading": "Đang tải... {{progress}}%",

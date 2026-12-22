@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Sprawdzanie aktualizacji...",
     "updateAvailableShort": "Dostępna aktualizacja",
+    "updateInstallFailed": "Aktualizacja nie powiodła się.",
+    "updateRelaunchFailed": "Aktualizacja została zainstalowana. Zamknij i ponownie otwórz Handy.",
     "upToDate": "Aktualne",
     "updateCheckingDisabled": "Sprawdzanie aktualizacji wyłączone",
     "downloading": "Pobieranie... {{progress}}%",

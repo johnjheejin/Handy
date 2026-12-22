@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "アップデートを確認中…",
     "updateAvailableShort": "アップデートあり",
+    "updateInstallFailed": "アップデートに失敗しました。",
+    "updateRelaunchFailed": "アップデートをインストールしました。Handy を終了して開き直してください。",
     "upToDate": "最新です",
     "updateCheckingDisabled": "アップデート確認無効",
     "downloading": "ダウンロード中… {{progress}}%",

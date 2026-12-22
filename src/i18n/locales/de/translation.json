@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Suche nach Updates...",
     "updateAvailableShort": "Update verfügbar",
+    "updateInstallFailed": "Das Update ist fehlgeschlagen.",
+    "updateRelaunchFailed": "Das Update wurde installiert. Beende Handy und öffne es erneut.",
     "upToDate": "Aktuell",
     "updateCheckingDisabled": "Update-Prüfung deaktiviert",
     "downloading": "Wird heruntergeladen... {{progress}}%",

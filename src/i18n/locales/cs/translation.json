@@ -905,6 +905,8 @@
   "footer": {
     "checkingUpdates": "Kontroluji aktualizace...",
     "updateAvailableShort": "Dostupná aktualizace",
+    "updateInstallFailed": "Aktualizace se nezdařila.",
+    "updateRelaunchFailed": "Aktualizace byla nainstalována. Ukončete Handy a znovu jej otevřete.",
     "upToDate": "Vše aktuální",
     "updateCheckingDisabled": "Kontrola aktualizací vypnuta",
     "downloading": "Stahování... {{progress}}%",
